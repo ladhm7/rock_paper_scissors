@@ -42,6 +42,8 @@ function winOrLose(player_choice, computer_choice) {
 }
 
 function callBack(event) {
+    if(rounds_played == 5) return;
+    
     let player_choice = event.target.textContent.toLowerCase();
     let computer_choice = randomChoice();
     let roundResult = document.createElement("div");
