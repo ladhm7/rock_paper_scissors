@@ -11,6 +11,7 @@ function randomChoice() {
 }
 
 let player_points = 0;
+let rounds_played = 0;
 
 function winOrLose(player_choice, computer_choice) {
     if (player_choice === "rock" && computer_choice === "paper") {
@@ -40,25 +41,58 @@ function winOrLose(player_choice, computer_choice) {
     else return "It's a Tie!";
 }
 
-
-function playRound() {
+function callBack(event) {
+    let player_choice = event.target.textContent.toLowerCase();
     let computer_choice = randomChoice();
-    let player_choice = prompt("Make your choice, the computer has chosen:");
-    player_choice = player_choice.toLowerCase();
-    console.log(winOrLose(player_choice, computer_choice));
+    let roundResult = document.createElement("div");
+    
+    roundResult.textContent = winOrLose(player_choice, computer_choice);
+    resultDiv.appendChild(roundResult);
+    
+    if(player_points > 0) {
+        tallyDiv.textContent = `You are currently ahead by ${player_points} points`;
+    }
+    else if(player_points < 0) {
+        tallyDiv.textContent = `You are currently behind by ${-player_points} points`;
+    }
+    else {
+        tallyDiv.textContent = `The score is tied`
+    }
+
+    ++rounds_played;
+    if(rounds_played === 5) {
+        if(player_points > 0) {
+            tallyDiv.textContent = "You Won! Congratulations!";
+        }
+        else if (player_points < 0) {
+            tallyDiv.textContent = "You Lost! Want to try again?";
+        }
+        else {
+            tallyDiv.textContent = "It's a Draw!";
+        }
+        let resetButton = document.createElement("button");
+        resetButton.textContent = "RESET";
+        bodyNode.append(resetButton);
+        resetButton.addEventListener('click', () => {
+            player_points = 0;
+            rounds_played = 0;
+            bodyNode.remove(resultDiv);
+            tallyDiv.textContent = "";
+            let resultDiv = document.createElement("div");
+            resultDiv.id = "result";
+            bodyNode.appendChild(resultDiv);
+            bodyNode.removeChild(resetButton);
+        })
+    }
 }
 
-// for (let i = 0; i < 5; i++) {
-//     playRound();
-// }
-// if (player_points > 0) {
-//     console.log("You Won! Congratulations!")
-// }
-// else if (player_points < 0) {
-//     console.log("You Lost! Want to try again?")
-// }
-// else console.log("It's a Draw!");
-
+let bodyNode = document.querySelector("body");
 let rockButton = document.querySelector("#rock");
 let paperButton = document.querySelector("#paper");
 let scissorsButton = document.querySelector("#scissors")
+let tallyDiv = document.querySelector("#tally")
+let resultDiv = document.querySelector("#result");
+
+rockButton.addEventListener('click', callBack);
+paperButton.addEventListener('click', callBack);
+scissorsButton.addEventListener('click', callBack);
