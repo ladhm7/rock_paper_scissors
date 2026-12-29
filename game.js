@@ -60,5 +60,3 @@ function playGame() {
     }
     else console.log("It's a Draw!");
 }
-
-playGame();
