@@ -56,7 +56,7 @@ function callBack(event) {
         tallyDiv.textContent = `You are currently behind by ${-player_points} points`;
     }
     else {
-        tallyDiv.textContent = `The score is tied`
+        tallyDiv.textContent = `The score is tied`;
     }
 
     ++rounds_played;
@@ -70,18 +70,19 @@ function callBack(event) {
         else {
             tallyDiv.textContent = "It's a Draw!";
         }
+
         let resetButton = document.createElement("button");
         resetButton.textContent = "RESET";
         bodyNode.append(resetButton);
-        resetButton.addEventListener('click', () => {
+        resetButton.addEventListener('click', (e) => {
             player_points = 0;
             rounds_played = 0;
-            bodyNode.remove(resultDiv);
+            let roundResultList = bodyNode.querySelectorAll("#result div");
+            // removing parent element doesn't remove the child elements
+            roundResultList.forEach(item => item.remove());
             tallyDiv.textContent = "";
-            let resultDiv = document.createElement("div");
-            resultDiv.id = "result";
-            bodyNode.appendChild(resultDiv);
-            bodyNode.removeChild(resetButton);
+            // using this keyword was removing one of the three choice buttons that I last clicked before resetButton
+            e.currentTarget.remove();
         })
     }
 }
